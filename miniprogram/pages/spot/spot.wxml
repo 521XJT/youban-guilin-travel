@@ -1,0 +1,92 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+  <assistant-ball />
+
+  <view class="topbar">
+    <view>
+      <view class="tb-title">景区与景点查询</view>
+      <view class="tb-sub">当前人群：{{persona === 2 ? '摄影爱好者' : persona === 3 ? '亲子家庭' : persona === 4 ? '老年游客' : persona === 5 ? '徒步爱好者' : '全部人群'}}</view>
+    </view>
+    <view class="tb-btn" bindtap="goRoute">去规划路线</view>
+  </view>
+
+  <view class="card">
+    <view class="search-row">
+      <input class="search-input" placeholder="搜索景区 / 景点名称" value="{{keyword}}"
+        bindinput="onKeywordInput" bindconfirm="onSearch" confirm-type="search" />
+      <text class="small muted" bindtap="onSearch">搜索</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="chip {{tab === 'spot' ? 'on' : ''}}" data-tab="spot" bindtap="onTabTap">景区（{{spotsView.length}}）</text>
+    <text class="chip {{tab === 'attr' ? 'on' : ''}}" data-tab="attr" bindtap="onTabTap">景点（{{attractions.length}}）</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">正在加载…</view>
+  <view class="card" wx:if="{{error}}">
+    <view class="strong">未连接后端</view>
+    <view class="small muted mt8">{{error}}</view>
+  </view>
+
+  <block wx:if="{{!loading}}">
+    <!-- 景区列表 -->
+    <block wx:if="{{tab === 'spot'}}">
+      <view class="card" wx:for="{{spotsView}}" wx:key="id" data-id="{{item.id}}" bindtap="goSpot">
+        <view class="spot-card">
+          <view class="spot-thumb {{item.cls}}"><text>{{item.regionName}}</text></view>
+          <view class="grow">
+            <view class="row-between">
+              <view class="strong grow">{{item.spotName}}</view>
+              <text class="badge {{item.isPilot === 1 ? 'badge-ok' : 'badge-plain'}}">{{item.isPilot === 1 ? '试点' : '景区'}}</text>
+            </view>
+            <view class="tiny muted mt8">{{item.spotLevel}} · 承载 {{item.maxCapacity}} 人 · 预警 {{item.warnCapacity}} 人</view>
+            <view class="tiny muted mt8">{{item.address}}</view>
+            <view class="tiny muted mt8">开放 {{item.openTime}} - {{item.closeTime}} · {{item.terrainDesc}}</view>
+            <view class="mt8">
+              <text class="badge badge-river" data-id="{{item.id}}" catchtap="pickSpot">切换为该景区</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{!spotsView.length}}">没有匹配的景区，换个关键词试试</view>
+    </block>
+
+    <!-- 景点列表：服务端按人群标签筛选 -->
+    <block wx:if="{{tab === 'attr'}}">
+      <view class="card">
+        <view class="field-label">按人群筛选</view>
+        <scroll-view class="filter-row" scroll-x="true">
+          <text class="filter-chip {{persona === item.code ? 'on' : ''}}"
+            wx:for="{{personaFilters}}" wx:key="code"
+            data-code="{{item.code}}" bindtap="onPersonaTap">{{item.label}}</text>
+        </scroll-view>
+        <view class="field-label">排序</view>
+        <scroll-view class="filter-row" scroll-x="true">
+          <text class="filter-chip {{sort === item.code ? 'on' : ''}}"
+            wx:for="{{sorts}}" wx:key="code"
+            data-code="{{item.code}}" bindtap="onSortTap">{{item.label}}</text>
+        </scroll-view>
+      </view>
+
+      <view class="card" wx:for="{{attractions}}" wx:key="id" data-item="{{item}}" bindtap="goAttraction">
+        <view class="row-between">
+          <view class="strong grow">{{item.name}}</view>
+          <view class="price">{{item.priceText}}</view>
+        </view>
+        <view class="tiny muted mt8">{{item.regionName}} · {{item.typeText}} · 建议 {{item.stayText}}</view>
+        <view class="tiny muted mt8" wx:if="{{item.bestTimeDesc}}">最佳时段：{{item.bestTimeDesc}}</view>
+        <view class="mt8">
+          <text class="badge badge-plain">爬升 {{item.climbHeight}}m</text>
+          <text class="badge badge-plain">{{item.diffText}}</text>
+          <text class="badge badge-river" wx:if="{{item.signalLevel >= 3}}">信号良好</text>
+          <text class="badge badge-warn" wx:else>信号偏弱</text>
+        </view>
+        <view class="tiny muted mt8">
+          适合：
+          <text wx:for="{{item.personaTags}}" wx:key="*this">{{item}} </text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{!attractions.length}}">该筛选条件下暂无景点</view>
+    </block>
+  </block>
+</view>

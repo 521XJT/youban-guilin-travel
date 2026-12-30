@@ -1,0 +1,20 @@
+# 开发环境：连接 MySQL 8.0；账号密码必须由环境变量注入，不提供默认值
+# 建库与初始化数据请先执行 database/schema.sql 与 seed.sql
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 注意：Connector/J 的 characterEncoding 只认 Java 字符集名，"utf8mb4" 会直接抛
+    # java.sql.SQLException: Unsupported character encoding 'utf8mb4'，必须写 UTF-8。
+    # 服务端字符集仍然是 utf8mb4，由 MySQL 驱动自动协商。
+    url: '${DB_URL:jdbc:mysql://127.0.0.1:3306/guilin_smart_tourism?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true}'
+    username: '${DB_USERNAME}'
+    password: '${DB_PASSWORD}'
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+
+mybatis-plus:
+  configuration:
+    # 开发期打印 SQL，便于核对聚合语句；生产环境请关闭
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

@@ -1,0 +1,64 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+
+  <view class="topbar">
+    <view>
+      <view class="tb-title">智能旅游助手</view>
+      <view class="tb-sub">只答平台自己的数据 · 不编造 · {{weak ? '离线优先' : '实时查询'}}</view>
+    </view>
+    <view class="tb-btn" bindtap="resetSession">新对话</view>
+  </view>
+
+  <scroll-view class="chat-list" scroll-y="true" scroll-into-view="{{'m' + (messages.length - 1)}}" scroll-with-animation="true">
+    <view wx:for="{{messages}}" wx:key="id" id="{{item.id}}">
+      <view class="msg {{item.role === 'user' ? 'msg-me' : 'msg-ai'}}">
+        <view class="bubble">{{item.content}}</view>
+      </view>
+
+      <!-- 回答附带的可核查信息：意图、数据来源、防幻觉校验结果 -->
+      <view class="meta" wx:if="{{item.meta}}">
+        <text class="badge badge-plain">{{item.meta.intentLabel}}</text>
+        <text class="badge badge-river" wx:if="{{item.meta.provider}}">{{item.meta.provider}}</text>
+        <text class="badge badge-bad" wx:if="{{item.meta.blocked}}">已被安全策略拦截</text>
+        <text class="badge {{item.meta.grounded ? 'badge-ok' : 'badge-warn'}}">
+          {{item.meta.grounded ? '数据可核查' : '存在模型推测'}}
+        </text>
+      </view>
+
+      <!-- 取数结果表格：让游客/评委直接看到答案依据 -->
+      <view class="card data-card" wx:if="{{item.meta.tableColumns.length}}">
+        <view class="tiny muted">平台取数结果（前 {{item.meta.tableRows.length}} 行）</view>
+        <scroll-view class="data-scroll" scroll-x="true">
+          <view class="data-table">
+            <view class="data-row data-head">
+              <view class="data-cell" wx:for="{{item.meta.tableColumns}}" wx:for-item="col" wx:key="*this">{{col}}</view>
+            </view>
+            <view class="data-row" wx:for="{{item.meta.tableRows}}" wx:for-item="row" wx:key="index">
+              <view class="data-cell" wx:for="{{row}}" wx:for-item="cell" wx:key="*this">{{cell}}</view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 建议追问 -->
+      <view class="suggest" wx:if="{{item.meta.suggestions.length && !sending}}">
+        <text class="suggest-chip" wx:for="{{item.meta.suggestions}}" wx:for-item="q" wx:key="*this"
+          data-q="{{q}}" bindtap="onSuggestTap">{{q}}</text>
+      </view>
+    </view>
+    <view class="loading" wx:if="{{sending}}">智能体正在查询平台数据…</view>
+    <view class="chat-pad"></view>
+  </scroll-view>
+
+  <view class="chat-input">
+    <scroll-view class="suggest" scroll-x="true" wx:if="{{!messages.length || messages.length <= 1}}">
+      <text class="suggest-chip" wx:for="{{quick}}" wx:key="*this" data-q="{{item}}" bindtap="onQuickTap">{{item}}</text>
+    </scroll-view>
+    <view class="input-row">
+      <input class="chat-text" placeholder="问点关于桂林旅游的问题…" value="{{input}}"
+        bindinput="onInput" bindconfirm="send" confirm-type="send" />
+      <button class="btn btn-sm btn-primary" bindtap="send" disabled="{{sending}}">
+        {{sending ? '查询中' : '发送'}}
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,116 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+  <assistant-ball />
+
+  <view class="me-head">
+    <view class="me-avatar">{{avatarText}}</view>
+    <view class="grow">
+      <view class="me-name">{{displayName}}</view>
+      <view class="me-sub" wx:if="{{wxUser}}">已登录 · 用户编号 {{user.id}}</view>
+      <view class="me-sub" wx:else>未登录，登录后可保存路线与订单</view>
+    </view>
+    <view class="tb-btn" wx:if="{{wxUser}}" bindtap="logout">退出</view>
+    <view class="tb-btn" wx:else bindtap="login">微信登录</view>
+  </view>
+
+  <view class="me-grid">
+    <view class="me-grid-item" bindtap="goMyRoutes">
+      <view class="me-grid-num">{{counts.routes}}</view>
+      <view>我的路线</view>
+    </view>
+    <view class="me-grid-item" bindtap="goOrdersAll">
+      <view class="me-grid-num">{{counts.orders}}</view>
+      <view>我的订单</view>
+    </view>
+    <view class="me-grid-item" bindtap="goFavorites">
+      <view class="me-grid-num">{{counts.favorites}}</view>
+      <view>我的收藏</view>
+    </view>
+    <view class="me-grid-item" bindtap="goFeedback">
+      <view class="me-grid-num">{{counts.feedback}}</view>
+      <view>意见反馈</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{error}}">
+    <view class="strong">未连接后端</view>
+    <view class="small muted mt8">{{error}}</view>
+  </view>
+
+  <view class="section-title" wx:if="{{!loading}}">
+    <text>我的订单</text>
+    <text class="more">待付款 {{counts.unpaid}} 笔</text>
+  </view>
+
+  <view class="order-card" wx:for="{{orders}}" wx:key="orderNo">
+    <view class="order-head">
+      <text>{{item.orderNo}}</text>
+      <text class="badge {{item.statusCls}}">{{item.statusText}}</text>
+    </view>
+    <view class="order-body">
+      <view class="order-img"></view>
+      <view class="grow">
+        <view class="strong">{{item.productName}}</view>
+        <view class="tiny muted mt8">{{item.ownerName}} · 数量 {{item.quantity}}</view>
+        <view class="tiny muted mt8">{{item.created}}</view>
+        <view class="row-between mt8">
+          <view class="price">{{item.payAmount}}</view>
+          <text class="tiny muted">平台佣金 {{item.commission}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="row mt16" wx:if="{{item.payable}}">
+      <button class="btn btn-sm btn-primary grow" style="margin-right:16rpx"
+        data-no="{{item.orderNo}}" bindtap="pay">去支付</button>
+      <button class="btn btn-sm grow" data-no="{{item.orderNo}}" bindtap="cancel">取消订单</button>
+    </view>
+    <view class="row mt16" wx:else>
+      <button class="btn btn-sm grow" data-no="{{item.orderNo}}" bindtap="cancel">申请取消 / 退款</button>
+    </view>
+  </view>
+  <view class="card" wx:if="{{!loading && !orders.length}}">
+    <view class="small muted">还没有订单，去「助农」或「吃住行预订」看看。</view>
+  </view>
+
+  <view class="section-title mt24">
+    <text>设置与工具</text>
+  </view>
+  <view class="me-links">
+    <view class="me-link" bindtap="goMyRoutes">
+      <text>我的路线（含离线缓存）</text><text class="arrow">›</text>
+    </view>
+    <view class="me-link" bindtap="goFavorites">
+      <text>我的收藏</text><text class="arrow">›</text>
+    </view>
+    <view class="me-link" bindtap="goAgent">
+      <text>智能旅游助手</text><text class="arrow">›</text>
+    </view>
+    <view class="me-link" bindtap="showBall">
+      <text>恢复悬浮球（桂小智）</text><text class="arrow">›</text>
+    </view>
+    <view class="me-link" bindtap="goFeedback">
+      <text>意见反馈与投诉</text><text class="arrow">›</text>
+    </view>
+    <view class="me-link" bindtap="toggleOldMode">
+      <text>老年模式（放大字体）</text>
+      <text class="badge {{oldMode ? 'badge-ok' : 'badge-plain'}}">{{oldMode ? '已开启' : '已关闭'}}</text>
+    </view>
+    <view class="me-link" bindtap="toggleNetwork">
+      <text>山区弱网模拟</text>
+      <text class="badge {{weak ? 'badge-warn' : 'badge-plain'}}">{{weak ? '已开启' : '已关闭'}}</text>
+    </view>
+    <view class="me-link" bindtap="clearCache">
+      <text>离线缓存管理</text>
+      <text class="small muted">{{cacheInfo.count}} 项 · {{cacheInfo.kb}} KB</text>
+    </view>
+    <view class="me-link" bindtap="privacy">
+      <text>隐私说明</text><text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card mt16">
+    <view class="small muted">
+      已使用的离线缓存：{{cacheKeys.length}} 项。清除后再次联网会自动重新缓存；
+      订单、收藏、反馈保存在服务器 MySQL，不受影响。
+    </view>
+  </view>
+</view>

@@ -1,0 +1,72 @@
+/* 智能体对话页样式 */
+
+.agent-entry { background: linear-gradient(120deg, #ffffff, #eef7f5); }
+
+.chat-list { height: calc(100vh - 330rpx); }
+.chat-pad { height: 30rpx; }
+
+.msg { display: flex; margin-bottom: 14rpx; }
+.msg-me { justify-content: flex-end; }
+.msg-ai { justify-content: flex-start; }
+.bubble {
+  max-width: 560rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 18rpx;
+  font-size: 27rpx;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.msg-me .bubble { background: #0d7f74; color: #ffffff; border-bottom-right-radius: 6rpx; }
+.msg-ai .bubble { background: #ffffff; color: #12303a; border-bottom-left-radius: 6rpx;
+  box-shadow: 0 2rpx 10rpx rgba(18, 48, 58, 0.05); }
+
+.meta { display: flex; flex-wrap: wrap; margin: 0 0 18rpx 6rpx; }
+.meta .badge { margin-bottom: 8rpx; }
+
+.data-card { margin: 0 0 18rpx; }
+.data-scroll { margin-top: 10rpx; }
+.data-table { display: inline-block; min-width: 100%; }
+.data-row { display: flex; border-bottom: 1rpx solid #eef3f2; }
+.data-head { background: #eaf4f2; }
+.data-cell {
+  min-width: 180rpx;
+  padding: 12rpx 16rpx;
+  font-size: 22rpx;
+  color: #12303a;
+  white-space: nowrap;
+}
+.data-head .data-cell { font-weight: 600; color: #0a6157; }
+
+.suggest { white-space: nowrap; margin-bottom: 12rpx; }
+.suggest-chip {
+  display: inline-block;
+  padding: 10rpx 22rpx;
+  margin: 0 12rpx 10rpx 0;
+  border-radius: 999rpx;
+  background: #ffffff;
+  border: 1rpx solid #ccdbd8;
+  color: #0a6157;
+  font-size: 22rpx;
+}
+
+.chat-input {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #f1f6f5;
+  border-top: 1rpx solid #e2ecea;
+}
+.input-row { display: flex; align-items: center; }
+.chat-text {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 999rpx;
+  padding: 16rpx 26rpx;
+  font-size: 27rpx;
+  margin-right: 16rpx;
+}
+
+.page.old .bubble { font-size: 32rpx; max-width: 620rpx; }
+.page.old .suggest-chip { font-size: 28rpx; }
+.page.old .chat-text { font-size: 32rpx; }

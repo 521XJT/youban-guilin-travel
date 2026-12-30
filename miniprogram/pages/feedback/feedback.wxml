@@ -1,0 +1,52 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+
+  <view class="card">
+    <view class="strong">意见反馈 / 投诉建议</view>
+    <view class="tiny muted mt8">提交后进入 Web 管理端「系统管理 → 用户反馈」，管理员回复后可在下方看到。</view>
+
+    <view class="field-label">反馈类型</view>
+    <view>
+      <text class="chip {{fbType === item.code ? 'on' : ''}}" wx:for="{{types}}" wx:key="code"
+        data-code="{{item.code}}" bindtap="onTypeTap">{{item.label}}</text>
+    </view>
+
+    <view class="field-label">反馈内容</view>
+    <textarea class="ta" placeholder="请描述遇到的问题或建议，例如：遇龙河景区停车位不足"
+      value="{{content}}" bindinput="onContentInput" maxlength="300" />
+
+    <view class="field-label">联系方式（选填）</view>
+    <input class="ipt" placeholder="手机号或微信号，便于回访" value="{{contact}}" bindinput="onContactInput" />
+  </view>
+
+  <button class="btn btn-primary btn-block" bindtap="submit" disabled="{{submitting}}">
+    {{submitting ? '提交中…' : '提交反馈'}}
+  </button>
+
+  <view class="section-title mt24">
+    <text>我的反馈</text>
+    <text class="more">{{list.length}} 条</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">正在加载…</view>
+  <view class="card" wx:if="{{error}}">
+    <view class="strong">未连接后端</view>
+    <view class="small muted mt8">{{error}}</view>
+  </view>
+
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="row-between">
+      <text class="badge badge-river">{{item.typeText}}</text>
+      <text class="badge {{item.statusCls}}">{{item.statusText}}</text>
+    </view>
+    <view class="small mt8">{{item.content}}</view>
+    <view class="tiny muted mt8">提交于 {{item.created}}</view>
+    <view class="card mt8" wx:if="{{item.replyContent}}">
+      <view class="strong small">管理员回复</view>
+      <view class="small muted mt8">{{item.replyContent}}</view>
+      <view class="tiny muted mt8">{{item.replied}}</view>
+    </view>
+  </view>
+  <view class="card" wx:if="{{!loading && !list.length}}">
+    <view class="small muted">还没有提交过反馈。</view>
+  </view>
+</view>

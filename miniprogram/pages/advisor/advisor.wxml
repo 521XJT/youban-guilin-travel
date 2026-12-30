@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">智慧出行助手</view>
+    <view class="hero-sub">实时客流 · 人群画像 · 行程体检</view>
+  </view>
+
+  <!-- ① 出行建议 -->
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">今日出行建议</text>
+      <picker range="{{spots}}" range-key="spotName" value="{{spotIndex}}" bindchange="onSpotChange">
+        <view class="picker">{{spots[spotIndex].spotName || '选择景区'}} ▾</view>
+      </picker>
+    </view>
+    <block wx:if="{{advice}}">
+      <view class="advice {{advice.level}}">{{advice.headline}}</view>
+      <view class="kv" wx:for="{{advice.reasons}}" wx:key="*this">· {{item}}</view>
+      <view class="actions">
+        <view class="action-item" wx:for="{{advice.actions}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+      </view>
+      <view class="alt" wx:if="{{advice.alternatives.length}}">
+        <text class="alt-title">同类可选（按承载压力从低到高）</text>
+        <view class="alt-item" wx:for="{{advice.alternatives}}" wx:key="spotId">
+          {{item.spotName}} · 预计峰值承载率 {{item.peakRate}}%
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty">选择景区后查看出行建议</view>
+  </view>
+
+  <!-- ② 人群方案对比 -->
+  <view class="card">
+    <view class="card-title">不同人群的推荐路线（同一景区）</view>
+    <view class="portrait" wx:if="{{personalize}}">{{personalize.portraitHint}}</view>
+    <view class="plan" wx:for="{{personalize.plans}}" wx:key="personaCode">
+      <view class="plan-head">
+        <text class="plan-name">{{item.personaName}}</text>
+        <text class="plan-meta">{{item.totalHours}}h · {{item.totalCost}}元</text>
+      </view>
+      <view class="plan-route">{{item.itinerary}}</view>
+      <view class="plan-diff">{{item.difference}}</view>
+    </view>
+  </view>
+
+  <!-- ③ 行程体检 -->
+  <view class="card">
+    <view class="card-title">行程体检</view>
+    <view class="item" wx:for="{{itinerary}}" wx:key="spotName">
+      <view class="item-name">{{item.spotName}}</view>
+      <view class="stepper">
+        <text>到达</text>
+        <view class="btn-sm" data-index="{{index}}" data-delta="-1" bindtap="adjustHour">−</view>
+        <text class="num">{{item.arriveHour}}:00</text>
+        <view class="btn-sm" data-index="{{index}}" data-delta="1" bindtap="adjustHour">+</view>
+        <text>游览</text>
+        <view class="btn-sm" data-index="{{index}}" data-delta="-1" bindtap="adjustStay">−</view>
+        <text class="num">{{item.stayHours}}h</text>
+        <view class="btn-sm" data-index="{{index}}" data-delta="1" bindtap="adjustStay">+</view>
+      </view>
+    </view>
+    <view class="main-btn" bindtap="runCheck">重新体检</view>
+    <block wx:if="{{check}}">
+      <view class="advice {{check.score >= 80 ? 'ok' : (check.score >= 60 ? 'warn' : 'danger')}}">{{check.summary}}</view>
+      <view class="conflict" wx:for="{{check.conflicts}}" wx:key="title">
+        <text class="conflict-title">[{{item.level}}] {{item.title}}</text>
+        <view class="conflict-detail">{{item.detail}}</view>
+        <view class="conflict-fix">建议：{{item.suggestion}}</view>
+      </view>
+      <view class="kv" wx:for="{{check.suggestions}}" wx:key="*this">· {{item}}</view>
+    </block>
+  </view>
+</view>

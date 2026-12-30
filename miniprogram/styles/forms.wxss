@@ -1,0 +1,37 @@
+/* 表单与通用按钮补充样式 */
+
+.ta {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  background: #f7faf9;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+.ipt {
+  width: 100%;
+  padding: 20rpx;
+  box-sizing: border-box;
+  background: #f7faf9;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+}
+
+/* 通用小按钮（浅色底 / 白字），顶部条与个人中心都用 */
+.tb-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 22rpx;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.card .tb-btn,
+.topbar .tb-btn { color: #ffffff; }
+.me-head .tb-btn { margin-left: 12rpx; }
+
+.page.old .ta,
+.page.old .ipt { font-size: 32rpx; min-height: 240rpx; }

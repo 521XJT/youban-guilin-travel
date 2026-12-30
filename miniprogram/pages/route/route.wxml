@@ -1,0 +1,145 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+  <assistant-ball />
+
+  <view class="netbar {{weak ? 'weak' : ''}}">
+    <text wx:if="{{weak}}">山区弱网：求解结果沿用上次缓存，离线包可用（缓存于 {{offlineTip}}）</text>
+    <text wx:else>网络正常：后端遗传算法服务可实时求解（离线包缓存于 {{offlineTip}}）</text>
+  </view>
+
+  <view class="card">
+    <view class="strong">① 选择人群标签</view>
+    <view class="tiny muted mt8">最多可选 2 个，后端按 6:4 做权重融合</view>
+    <view class="mt12">
+      <text class="persona-chip {{selected.indexOf(item.code) >= 0 ? 'on' : ''}}"
+        wx:for="{{personas}}" wx:key="code"
+        data-code="{{item.code}}" bindtap="onPersonaTap">{{item.emoji}} {{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="strong">② 出行条件</view>
+
+    <view class="field-label">可用时间</view>
+    <view>
+      <text class="chip {{dayCount === item.v ? 'on' : ''}}" wx:for="{{dayOptions}}" wx:key="v"
+        data-v="{{item.v}}" bindtap="onDayTap">{{item.label}}</text>
+    </view>
+
+    <view class="field-label">人均预算</view>
+    <view>
+      <text class="chip {{budget === item.v ? 'on' : ''}}" wx:for="{{budgetOptions}}" wx:key="v"
+        data-v="{{item.v}}" bindtap="onBudgetTap">{{item.label}}</text>
+    </view>
+
+    <view class="field-label">体力情况</view>
+    <view>
+      <text class="chip {{powerLevel === item.v ? 'on' : ''}}" wx:for="{{powerOptions}}" wx:key="v"
+        data-v="{{item.v}}" bindtap="onPowerTap">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="strong">③ 出行偏好</view>
+    <view class="tiny muted mt8">勾选后后端会把命中的点位优先排进行程</view>
+    <view class="mt12">
+      <text class="chip {{prefs.indexOf(item.code) >= 0 ? 'on' : ''}}"
+        wx:for="{{preferences}}" wx:key="code"
+        data-code="{{item.code}}" bindtap="onPrefTap">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="strong">④ 约束设置</view>
+    <view class="mt12">
+      <text class="chip {{avoidCrowd ? 'on' : ''}}" bindtap="toggleAvoidCrowd">避开高人流景点</text>
+      <text class="chip {{needHotel ? 'on' : ''}}" bindtap="toggleNeedHotel">需要安排住宿</text>
+    </view>
+    <view class="tiny muted mt8">
+      开启「避开高人流」后，实时拥挤度达到 75% 的点位会从候选池剔除；关闭「需要住宿」则一日行程不排住宿点。
+    </view>
+  </view>
+
+  <button class="btn btn-primary btn-block" bindtap="solve" disabled="{{solving}}">
+    {{solving ? '后端求解中…' : '生成个性化路线'}}
+  </button>
+  <button class="btn btn-block mt12" bindtap="downloadOffline">下载离线包（山区弱网可用）</button>
+
+  <!-- 算法为你做了什么：把技术解释翻译成游客看得懂的结果 -->
+  <block wx:if="{{insights.length}}">
+    <view class="section-title mt24">
+      <text>算法为你做了什么</text>
+      <text class="more">共 {{insights.length}} 项</text>
+    </view>
+    <view class="insight-card" wx:for="{{insights}}" wx:key="code">
+      <view class="insight-head">
+        <text class="insight-icon {{item.level}}">{{item.level === 'good' ? '✓' : (item.level === 'warn' ? '!' : '·')}}</text>
+        <text class="insight-title">{{item.title}}</text>
+        <text class="insight-metric" wx:if="{{item.metric}}">{{item.metric}}</text>
+      </view>
+      <view class="insight-detail">{{item.detail}}</view>
+    </view>
+  </block>
+
+  <view class="card mt16" wx:if="{{summary}}">
+    <view class="row-between">
+      <view class="small muted">{{summary}}</view>
+      <text class="tiny tech-toggle" bindtap="toggleTech">{{showTech ? '收起细节' : '算法细节'}}</text>
+    </view>
+    <block wx:if="{{showTech}}">
+      <view class="tiny muted mt8" wx:for="{{explain}}" wx:key="*this">· {{item}}</view>
+    </block>
+  </view>
+
+  <view class="section-title mt24" wx:if="{{solutions.length}}">
+    <text>⑤ 推荐方案</text>
+    <text class="more">{{solutions.length}} 套</text>
+  </view>
+
+  <view class="card" wx:for="{{solutions}}" wx:key="routeNo">
+    <view class="row-between">
+      <view class="strong grow">{{item.name}}</view>
+      <text class="badge badge-ok">匹配度 {{item.matchScore}}%</text>
+    </view>
+    <view class="mt12">
+      <text class="badge badge-plain">{{item.strategy}}</text>
+      <text class="badge {{item.crowdCls}}">{{item.crowdText}}</text>
+    </view>
+    <view class="small muted mt12">{{item.chain}}</view>
+    <view class="metrics">
+      <view class="metric"><view class="v">{{item.totalHours}}</view><view class="l">小时</view></view>
+      <view class="metric"><view class="v">{{item.totalCost}}</view><view class="l">元/人</view></view>
+      <view class="metric"><view class="v">{{item.totalWalkKm}}</view><view class="l">步行 km</view></view>
+      <view class="metric"><view class="v">{{item.totalClimbM}}</view><view class="l">爬升 m</view></view>
+    </view>
+    <view class="row mt16">
+      <button class="btn btn-sm btn-primary grow" style="margin-right:16rpx"
+        data-no="{{item.routeNo}}" bindtap="goDetail">查看详情</button>
+      <button class="btn btn-sm" style="margin-right:16rpx"
+        data-no="{{item.routeNo}}" bindtap="save">保存</button>
+      <button class="btn btn-sm" data-no="{{item.routeNo}}" bindtap="share">分享</button>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{!solutions.length && !solving}}">
+    <view class="muted small">点击上方按钮，后端会按人群标签、出行偏好与约束求解路线并写入 MySQL。</view>
+  </view>
+
+  <view class="section-title mt24">
+    <text>平台官方精选路线</text>
+    <text class="more">管理端录入</text>
+  </view>
+  <view class="card" wx:for="{{officialRoutes}}" wx:key="routeNo">
+    <view class="row-between">
+      <view class="strong grow">{{item.name}}</view>
+      <text class="badge badge-gold">官方推荐</text>
+    </view>
+    <view class="small muted mt12">{{item.dayText}} · 预算 {{item.budgetText}} · 约 {{item.hours}} 小时</view>
+    <view class="row mt12">
+      <view class="grow tiny muted">步行 {{item.walk}} km · 爬升 {{item.climb}} m</view>
+      <button class="btn btn-sm btn-primary" data-no="{{item.routeNo}}" bindtap="useOfficial">直接选用</button>
+    </view>
+  </view>
+  <view class="card" wx:if="{{!officialRoutes.length}}">
+    <view class="small muted">管理端还没有录入官方路线，可在「景区资源管理 → 游览路线」新增并推荐。</view>
+  </view>
+</view>

@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/agent/agent",
+    "pages/advisor/advisor",
+    "pages/route/route",
+    "pages/spot/spot",
+    "pages/spotDetail/spotDetail",
+    "pages/farm/farm",
+    "pages/productDetail/productDetail",
+    "pages/ruralDetail/ruralDetail",
+    "pages/me/me",
+    "pages/myRoutes/myRoutes",
+    "pages/favorites/favorites",
+    "pages/feedback/feedback",
+    "pages/notice/notice",
+    "pages/routeDetail/routeDetail",
+    "pages/booking/booking"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0d7f74",
+    "navigationBarTitleText": "桂林智慧旅游",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f1f6f5",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "color": "#7b949b",
+    "selectedColor": "#0d7f74",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/route/route",
+        "text": "路线"
+      },
+      {
+        "pagePath": "pages/spot/spot",
+        "text": "景区"
+      },
+      {
+        "pagePath": "pages/farm/farm",
+        "text": "助农"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {
+    "assistant-ball": "/components/assistant-ball/assistant-ball"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

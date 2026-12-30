@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.guilin.tourism</groupId>
+    <artifactId>guilin-smart-tourism</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>glt-domain</artifactId>
+  <name>glt-domain</name>
+  <description>数据访问模块：实体类、Mapper 接口与 Mapper XML（对应数据库 8 个业务域）</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.guilin.tourism</groupId>
+      <artifactId>glt-common</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.baomidou</groupId>
+      <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+    </dependency>
+  </dependencies>
+</project>

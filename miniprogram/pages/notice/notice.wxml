@@ -1,0 +1,21 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+  <view class="loading" wx:if="{{loading}}">正在加载公告…</view>
+  <view class="card" wx:if="{{error}}">
+    <view class="strong">未取到公告</view>
+    <view class="small muted mt8">{{error}}</view>
+  </view>
+
+  <block wx:if="{{!loading && notice}}">
+    <view class="card">
+      <view class="badge {{notice.isTop === 1 ? 'badge-warn' : 'badge-plain'}}">{{notice.categoryText}}</view>
+      <view class="strong mt8" style="font-size:36rpx">{{notice.title}}</view>
+      <view class="tiny muted mt8">发布：{{notice.published}} · 阅读 {{notice.viewCount}}</view>
+    </view>
+    <view class="card">
+      <view class="small" style="line-height:1.9">{{notice.body}}</view>
+    </view>
+    <view class="card">
+      <view class="small muted">该公告由景区 / 平台在 Web 管理端发布，小程序端实时同步展示。</view>
+    </view>
+  </block>
+</view>

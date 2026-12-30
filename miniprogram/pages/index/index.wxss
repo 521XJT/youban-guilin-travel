@@ -1,0 +1,297 @@
+/* 首页观感：品牌头图 + 搜索 + AI 卡 + 快捷宫格
+   设计语言沿用全局：喀斯特青绿 #0d7f74 / 漓江水蓝 #2b7ea8 / 桂花金 #c98b28 */
+
+.brand {
+  margin: -24rpx -24rpx 22rpx;
+  padding: 30rpx 32rpx 30rpx;
+  border-radius: 0 0 36rpx 36rpx;
+  background: linear-gradient(150deg, #0b5c55 0%, #0d7f74 46%, #1f7fa6 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.brand::after {
+  content: '';
+  position: absolute;
+  right: -90rpx;
+  top: -110rpx;
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.brand-top { display: flex; align-items: flex-start; }
+.brand-kicker { font-size: 20rpx; letter-spacing: 3rpx; opacity: 0.72; }
+.brand-title { font-size: 46rpx; font-weight: 700; letter-spacing: 1rpx; margin-top: 6rpx; }
+.brand-seal {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1rpx solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+}
+.brand-seal-main { font-size: 30rpx; font-weight: 700; }
+.brand-seal-sub { font-size: 18rpx; opacity: 0.8; letter-spacing: 1rpx; }
+
+.search {
+  margin-top: 26rpx;
+  height: 76rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  padding: 0 10rpx 0 26rpx;
+}
+.search-icon { font-size: 32rpx; color: #0d7f74; margin-right: 12rpx; }
+.search-ph { flex: 1; font-size: 26rpx; color: #7b949b; }
+.search-btn {
+  padding: 10rpx 26rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(120deg, #0d7f74, #2b7ea8);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.netbar {
+  margin: 18rpx 0 0;
+  padding: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 21rpx;
+  display: flex;
+  align-items: center;
+}
+.netbar-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #7ee2b8;
+  margin-right: 12rpx;
+  box-shadow: 0 0 0 6rpx rgba(126, 226, 184, 0.18);
+}
+.netbar.weak .netbar-dot { background: #f6c667; box-shadow: 0 0 0 6rpx rgba(246, 198, 103, 0.2); }
+.netbar-tip { margin-left: auto; opacity: 0.62; font-size: 20rpx; }
+
+/* 轮播 */
+.swiper-box {
+  height: 336rpx;
+  border-radius: 26rpx;
+  margin-bottom: 22rpx;
+  box-shadow: 0 10rpx 26rpx rgba(13, 92, 85, 0.14);
+}
+.swiper-item { padding: 34rpx 32rpx; }
+.swiper-tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+}
+.swiper-title { font-size: 40rpx; font-weight: 700; margin-top: 18rpx; letter-spacing: 1rpx; }
+.swiper-sub { font-size: 23rpx; opacity: 0.86; margin-top: 10rpx; }
+
+/* AI 助手卡 */
+.ai-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26rpx;
+  padding: 30rpx 30rpx 28rpx;
+  margin-bottom: 22rpx;
+  color: #fff;
+  background: linear-gradient(126deg, #113a4d 0%, #0d5f6e 58%, #12707a 100%);
+  box-shadow: 0 12rpx 30rpx rgba(17, 58, 77, 0.22);
+}
+.ai-card::before {
+  content: '';
+  position: absolute;
+  right: -70rpx;
+  bottom: -120rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 180, 103, 0.35), rgba(224, 180, 103, 0));
+}
+.ai-kicker { font-size: 20rpx; letter-spacing: 4rpx; color: #e0b467; }
+.ai-title { font-size: 36rpx; font-weight: 700; margin-top: 10rpx; }
+.ai-sub { font-size: 22rpx; opacity: 0.8; margin-top: 10rpx; line-height: 1.6; }
+.ai-actions { display: flex; margin-top: 24rpx; }
+.ai-btn {
+  padding: 14rpx 28rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #0b5c55;
+  font-size: 25rpx;
+  font-weight: 600;
+  margin-right: 18rpx;
+}
+.ai-btn.ghost {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1rpx solid rgba(255, 255, 255, 0.34);
+  color: #fff;
+}
+
+/* 人群标签 */
+.persona-card { padding: 26rpx 24rpx 20rpx; }
+.persona-chip {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: #f2f7f6;
+  color: #3a5a63;
+  font-size: 23rpx;
+  margin: 0 14rpx 14rpx 0;
+  border: 1rpx solid transparent;
+}
+.persona-chip.on {
+  background: linear-gradient(120deg, #0d7f74, #2b7ea8);
+  color: #fff;
+  border-color: rgba(13, 127, 116, 0.4);
+  box-shadow: 0 6rpx 16rpx rgba(13, 127, 116, 0.22);
+}
+
+/* 快捷宫格 */
+.quick-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 26rpx 8rpx 20rpx;
+  margin-bottom: 22rpx;
+  box-shadow: 0 4rpx 16rpx rgba(18, 48, 58, 0.05);
+}
+.quick { display: flex; }
+.quick-item { flex: 1; text-align: center; font-size: 22rpx; color: #3a5a63; }
+.quick-dot {
+  width: 78rpx;
+  height: 78rpx;
+  margin: 0 auto 12rpx;
+  border-radius: 24rpx;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 18rpx rgba(18, 48, 58, 0.14);
+}
+.quick-dot.q1 { background: linear-gradient(140deg, #0d7f74, #2f9e6b); }
+.quick-dot.q2 { background: linear-gradient(140deg, #2b7ea8, #4f9dc7); }
+.quick-dot.q3 { background: linear-gradient(140deg, #3f8f5f, #7fb6a8); }
+.quick-dot.q4 { background: linear-gradient(140deg, #c98b28, #e0b467); }
+.quick-dot.q5 { background: linear-gradient(140deg, #7a5ea8, #a183c9); }
+
+/* 分区标题 */
+.section-title { margin: 26rpx 0 16rpx; align-items: center; }
+.st-left { display: flex; align-items: center; font-size: 31rpx; font-weight: 700; color: #12303a; }
+.st-bar {
+  width: 8rpx;
+  height: 30rpx;
+  border-radius: 999rpx;
+  margin-right: 14rpx;
+  background: linear-gradient(180deg, #0d7f74, #2b7ea8);
+}
+
+/* 路线卡 */
+.thumb {
+  width: 300rpx;
+  margin-right: 18rpx;
+  border-radius: 22rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 18rpx rgba(18, 48, 58, 0.07);
+  overflow: hidden;
+}
+.thumb-img { height: 168rpx; padding: 16rpx; position: relative; }
+.thumb-days {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0b5c55;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+.thumb-tip {
+  position: absolute;
+  left: 16rpx;
+  bottom: 14rpx;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 600;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.25);
+}
+.thumb-text { padding: 14rpx 16rpx 18rpx; }
+.thumb-text .t { font-size: 27rpx; font-weight: 600; }
+.thumb-text .d { font-size: 21rpx; color: #7b949b; margin-top: 6rpx; }
+
+/* 景区卡 */
+.spot { padding: 18rpx; }
+.spot-card { display: flex; align-items: center; }
+.spot-thumb {
+  width: 168rpx;
+  height: 132rpx;
+  border-radius: 18rpx;
+  margin-right: 20rpx;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 12rpx;
+  box-sizing: border-box;
+  color: #fff;
+  overflow: hidden;
+}
+.spot-thumb.c1 { background: linear-gradient(140deg, #0d7f74, #2f9e6b); }
+.spot-thumb.c2 { background: linear-gradient(140deg, #2b7ea8, #4f9dc7); }
+.spot-thumb.c3 { background: linear-gradient(140deg, #0b5c55, #3f8f5f); }
+.spot-thumb.c4 { background: linear-gradient(140deg, #a5701f, #c98b28); }
+.spot-thumb-level {
+  position: absolute;
+  top: 10rpx;
+  left: 12rpx;
+  font-size: 20rpx;
+  opacity: 0.92;
+}
+.spot-thumb-region { font-size: 21rpx; opacity: 0.9; }
+.spot-name { font-size: 29rpx; }
+.spot-terrain { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+
+.farm-banner { background: linear-gradient(120deg, #ffffff, #fdf6e8); }
+.me-entry { border: 1rpx dashed #cfe0dd; background: #fbfdfc; }
+
+/* 骨架屏 */
+.sk-card {
+  display: flex;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 18rpx;
+}
+.sk-thumb {
+  width: 168rpx;
+  height: 132rpx;
+  border-radius: 18rpx;
+  margin-right: 20rpx;
+  background: linear-gradient(90deg, #eef4f3 25%, #f7fbfa 37%, #eef4f3 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+.sk-line {
+  height: 24rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #eef4f3 25%, #f7fbfa 37%, #eef4f3 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+.sk-line.w40 { width: 40%; }
+.sk-line.w60 { width: 60%; }
+.sk-line.w80 { width: 80%; }
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+.error-card { border-left: 6rpx solid #a83a2c; }

@@ -1,0 +1,18 @@
+<movable-area class="ab-area" wx:if="{{show}}">
+  <movable-view class="ab-view" direction="all" inertia="{{false}}" damping="60"
+    x="{{x}}" y="{{y}}"
+    bindtouchstart="onTouchStart"
+    bindchange="onChange"
+    bindtouchend="onTouchEnd"
+    bindlongpress="onLongPress">
+    <view class="ab-body">
+      <view class="ab-label">
+        <text class="ab-name">{{name}}</text>
+        <text class="ab-sub">AI 助手</text>
+      </view>
+      <view class="ab-ball">
+        <text class="ab-icon">桂</text>
+      </view>
+    </view>
+  </movable-view>
+</movable-area>

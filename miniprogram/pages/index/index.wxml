@@ -1,0 +1,190 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+  <assistant-ball />
+
+  <view class="netbar {{weak ? 'weak' : ''}}" bindtap="toggleNetwork">
+    <text wx:if="{{weak}}">山区弱网模式：页面优先读取离线缓存，网络恢复后自动同步（点击恢复）</text>
+    <text wx:else>网络正常 · 离线缓存更新于 {{cacheTip}}（点击模拟山区弱网）</text>
+  </view>
+
+  <!-- 轮播图：内容来自管理端「平台配置 → mini.banner」 -->
+  <swiper class="swiper-box" indicator-dots="true" autoplay="true" interval="4200" circular="true">
+    <swiper-item wx:for="{{banners}}" wx:key="title">
+      <view class="swiper-item {{item.cls}}">
+        <view class="swiper-tag">{{item.tag}}</view>
+        <view class="swiper-title">{{item.title}}</view>
+        <view class="swiper-sub" wx:if="{{item.sub}}">{{item.sub}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 人群标签：一键切换后影响路线规划与景点筛选 -->
+  <view class="card">
+    <view class="row-between">
+      <view class="strong">选择我的人群标签</view>
+      <text class="badge badge-ok">当前 · {{personaName}}</text>
+    </view>
+    <view class="persona-bar mt12">
+      <view class="persona-chip {{persona === item.code ? 'on' : ''}}"
+        wx:for="{{personas}}" wx:key="code"
+        data-code="{{item.code}}" data-name="{{item.name}}" bindtap="onPersonaTap">
+        <text class="persona-emoji">{{item.emoji}}</text>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+    <view class="tiny muted">切换后智能路线规划、景区推荐会自动按该人群的体力与偏好重新适配</view>
+  </view>
+
+  <!-- 智能旅游助手入口 -->
+  <view class="card agent-entry" bindtap="goAgent">
+    <view class="row-between">
+      <view>
+        <view class="strong">智能旅游助手</view>
+        <view class="tiny muted mt8">直接问「象鼻山门票多少钱」「推荐遇龙河附近的民宿」「帮我规划3天行程」</view>
+      </view>
+      <view class="badge badge-gold">AI</view>
+    </view>
+  </view>
+
+  <!-- 智慧出行助手入口：出行建议 / 人群方案对比 / 行程体检 -->
+  <view class="card agent-entry" bindtap="goAdvisor">
+    <view class="row-between">
+      <view>
+        <view class="strong">智慧出行助手</view>
+        <view class="tiny muted mt8">看实时客流建议、对比不同人群的推荐路线、给自己的行程做一次冲突体检</view>
+      </view>
+      <view class="badge badge-ok">智能</view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick">
+    <view class="quick-item" bindtap="goRoute">
+      <view class="quick-dot">路</view>
+      <text>智能路线</text>
+    </view>
+    <view class="quick-item" bindtap="goSpotList">
+      <view class="quick-dot">景</view>
+      <text>景区查询</text>
+    </view>
+    <view class="quick-item" bindtap="goFarm">
+      <view class="quick-dot">乡</view>
+      <text>乡村旅游</text>
+    </view>
+    <view class="quick-item" bindtap="goBooking">
+      <view class="quick-dot">订</view>
+      <text>吃住行预订</text>
+    </view>
+    <view class="quick-item" bindtap="goFeedback">
+      <view class="quick-dot">诉</view>
+      <text>反馈投诉</text>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">正在从后端加载数据…</view>
+  <view class="card" wx:if="{{error}}">
+    <view class="strong">未连接后端</view>
+    <view class="small muted mt8">{{error}}</view>
+    <view class="small muted mt8">请确认后端已启动，并在「详情 → 本地设置」勾选「不校验合法域名」。</view>
+  </view>
+
+  <block wx:if="{{!loading}}">
+
+    <view class="section-title mt24">
+      <text>平台官方精选路线</text>
+      <text class="more" bindtap="goRoute">更多路线 ›</text>
+    </view>
+    <scroll-view class="scroll-x" scroll-x="true" wx:if="{{officialRoutes.length}}">
+      <view class="thumb" wx:for="{{officialRoutes}}" wx:key="routeNo"
+        data-no="{{item.routeNo}}" bindtap="goRouteDetail">
+        <view class="thumb-img {{'c' + (index % 4 + 1)}}">
+          <view class="thumb-tip">{{item.dayText}} · {{item.budgetText}}</view>
+        </view>
+        <view class="thumb-text">
+          <view class="t">{{item.name}}</view>
+          <view class="d">官方推荐 · 匹配度 {{item.matchScore}}%</view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="card" wx:else>
+      <view class="small muted">管理端还没有推荐路线，去「景区资源管理 → 游览路线」标记推荐后，这里会立即出现。</view>
+    </view>
+
+    <view class="section-title">
+      <text>热门景区</text>
+      <text class="more" bindtap="goSpotList">全部 {{hotSpots.length}} 个 ›</text>
+    </view>
+    <view class="card" wx:for="{{hotSpots}}" wx:key="id" data-spot="{{item}}" bindtap="goSpot">
+      <view class="spot-card">
+        <view class="spot-thumb {{item.cls}}">
+          <text>{{item.regionName}}</text>
+        </view>
+        <view class="grow">
+          <view class="strong">{{item.spotName}}</view>
+          <view class="tiny muted mt8">{{item.spotLevel}} · 承载 {{item.maxCapacity}} 人</view>
+          <view class="tiny muted mt8">{{item.terrainDesc}}</view>
+          <view class="mt8">
+            <text class="badge {{item.isPilot === 1 ? 'badge-ok' : 'badge-plain'}}">{{item.isPilot === 1 ? '试点景区' : '景区'}}</text>
+            <text class="badge badge-river">{{item.regionName}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-title mt24">
+      <text>乡村助农专区</text>
+      <text class="more" bindtap="goFarm">进入专区 ›</text>
+    </view>
+    <view class="card">
+      <view class="row-between">
+        <view class="strong">农户直供 · 去掉中间商</view>
+        <text class="badge badge-ok">农户直发</text>
+      </view>
+      <view class="small muted mt8">平台按 10% 收取分成，其余直达农户，交易记录上链存证。</view>
+    </view>
+    <view class="card" wx:for="{{ruralSpots}}" wx:key="id" data-id="{{item.id}}" bindtap="goRuralDetail">
+      <view class="row-between">
+        <view class="strong">{{item.resourceName}}</view>
+        <view class="price">{{item.priceText}}</view>
+      </view>
+      <view class="small muted mt8">{{item.regionText}} · 对接 {{item.farmerCount}} 户农户</view>
+      <view class="mt8">
+        <text class="badge badge-river">{{item.typeText}}</text>
+        <text class="badge badge-plain" wx:if="{{item.bestSeason}}">最佳季节 {{item.bestSeason}}</text>
+      </view>
+    </view>
+
+    <view class="section-title">
+      <text>文旅资讯与公告</text>
+      <text class="more">{{notices.length}} 条</text>
+    </view>
+    <view class="card" wx:for="{{notices}}" wx:key="id" data-id="{{item.id}}" bindtap="goNotice">
+      <view class="row-between">
+        <view class="strong grow">{{item.title}}</view>
+        <text class="badge {{item.isTop ? 'badge-warn' : 'badge-plain'}}">{{item.categoryText}}</text>
+      </view>
+      <view class="small muted mt8">{{item.summary}}</view>
+      <view class="tiny muted mt8">{{item.published}}</view>
+    </view>
+    <view class="card" wx:if="{{!notices.length}}">
+      <view class="small muted">暂无已发布公告，管理端发布后小程序首页会同步展示。</view>
+    </view>
+
+    <view class="card" bindtap="goMe">
+      <view class="small muted">需要查订单、收藏或反馈？进入「我的」查看全部个人服务 ›</view>
+    </view>
+  </block>
+
+  <!-- 公告弹窗：管理端置顶的景区公告会在这里弹出 -->
+  <view class="mask" wx:if="{{showPopup}}" catchtouchmove="true">
+    <view class="popup">
+      <view class="badge badge-warn">{{popupNotice.categoryText}}</view>
+      <view class="popup-title mt8">{{popupNotice.title}}</view>
+      <view class="popup-body">{{popupNotice.content || popupNotice.summary}}</view>
+      <view class="tiny muted mt8">{{popupNotice.published}}</view>
+      <view class="popup-foot">
+        <button class="btn" bindtap="closePopup">知道了</button>
+        <button class="btn btn-primary" bindtap="openPopupDetail">查看详情</button>
+      </view>
+    </view>
+  </view>
+</view>

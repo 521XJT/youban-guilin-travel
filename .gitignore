@@ -1,0 +1,36 @@
+# 本地依赖与构建产物
+node_modules/
+/admin/
+admin-vue/dist/
+**/target/
+.tmp/
+dist/
+build/
+.vite/
+coverage/
+*.jar
+*.war
+*.class
+
+# 环境变量与私有配置（示例模板允许提交）
+.env
+.env.*
+!.env.example
+/config/application.yml
+/config/application-*.yml
+!/config/application.example.yml
+
+# 数据库、日志与缓存
+*.log
+logs/
+*.mv.db
+*.trace.db
+*.lock.db
+*.pid
+.DS_Store
+Thumbs.db
+
+# 小程序本地私有配置
+miniprogram/project.private.config.json
+miniprogram/miniprogram_npm/
+unpackage/

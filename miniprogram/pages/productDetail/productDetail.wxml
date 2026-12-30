@@ -1,0 +1,67 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+
+  <view class="loading" wx:if="{{loading}}">正在加载商品…</view>
+  <view class="card" wx:if="{{error}}">
+    <view class="strong">未取到商品</view>
+    <view class="small muted mt8">{{error}}</view>
+  </view>
+
+  <block wx:if="{{!loading && product}}">
+    <view class="hero hero-farmer">
+      <view class="hero-title">{{product.productName}}</view>
+      <view class="hero-text">{{product.ownerName}} · {{product.originPlace || product.county}}</view>
+      <view class="hero-text mt8">{{product.isFarmerDirect === 1 ? '农户直供 · 去中间商' : '商户上架'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="row-between">
+        <view class="price" style="font-size:40rpx">{{product.priceText}}</view>
+        <view>
+          <text class="badge badge-plain" wx:if="{{product.marketText}}">市场价 {{product.marketText}}</text>
+          <text class="badge badge-ok">{{product.typeText}}</text>
+        </view>
+      </view>
+      <view class="tiny muted mt8">单位：{{product.unit}} · 库存 {{product.stock}} · 已售 {{product.soldCount}}</view>
+    </view>
+
+    <view class="card">
+      <view class="strong">产地与农户</view>
+      <view class="kv mt8"><text class="k">产地</text><text>{{product.originPlace || product.county}}</text></view>
+      <view class="kv"><text class="k">区县 / 村</text><text>{{product.county}} {{product.village}}</text></view>
+      <view class="kv"><text class="k">供货主体</text><text>{{product.ownerName}}</text></view>
+      <view class="kv"><text class="k">店铺</text><text>{{product.shopName}}</text></view>
+      <view class="kv"><text class="k">保质期</text><text>{{product.shelfLife || '以实物为准'}}</text></view>
+      <view class="kv"><text class="k">配送</text><text>{{product.deliveryNote || '农户直发，48 小时内发货'}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="strong">购买数量</view>
+      <view class="mt12">
+        <text class="chip {{quantity === 1 ? 'on' : ''}}" data-q="1" bindtap="onQuantityTap">1</text>
+        <text class="chip {{quantity === 2 ? 'on' : ''}}" data-q="2" bindtap="onQuantityTap" wx:if="{{maxQuantity >= 2}}">2</text>
+        <text class="chip {{quantity === 3 ? 'on' : ''}}" data-q="3" bindtap="onQuantityTap" wx:if="{{maxQuantity >= 3}}">3</text>
+        <text class="chip {{quantity === 4 ? 'on' : ''}}" data-q="4" bindtap="onQuantityTap" wx:if="{{maxQuantity >= 4}}">4</text>
+        <text class="chip {{quantity === 5 ? 'on' : ''}}" data-q="5" bindtap="onQuantityTap" wx:if="{{maxQuantity >= 5}}">5</text>
+      </view>
+      <view class="metrics">
+        <view class="metric"><view class="v">{{totalText}}</view><view class="l">应付</view></view>
+        <view class="metric"><view class="v">{{commissionText}}</view><view class="l">平台分成</view></view>
+        <view class="metric"><view class="v">{{ownerText}}</view><view class="l">农户实收</view></view>
+      </view>
+      <view class="tiny muted mt8">平台按 10% 收取助农分成，其余直达农户；下单即生成区块链存证哈希。</view>
+    </view>
+
+    <view class="row">
+      <button class="btn grow" style="margin-right:16rpx" bindtap="toggleFavorite">
+        {{favorited ? '取消收藏' : '收藏商品'}}
+      </button>
+      <button class="btn btn-primary grow" disabled="{{product.soldOut}}" bindtap="order">
+        {{product.soldOut ? '暂时缺货' : '立即购买'}}
+      </button>
+    </view>
+
+    <view class="card mt16" bindtap="goFarm">
+      <view class="small muted">继续逛助农专区 ›</view>
+    </view>
+  </block>
+</view>

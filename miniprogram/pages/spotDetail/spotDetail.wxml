@@ -1,0 +1,119 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+
+  <view class="loading" wx:if="{{loading}}">正在加载景区详情…</view>
+
+  <view class="card" wx:if="{{error}}">
+    <view class="strong">未取到景区详情</view>
+    <view class="small muted mt8">{{error}}</view>
+  </view>
+
+  <block wx:if="{{!loading && spot}}">
+    <view class="hero">
+      <view class="hero-title">{{spot.spotName}}</view>
+      <view class="hero-text">{{spot.regionName}} · {{spot.spotLevel}} · {{spot.terrainDesc}}</view>
+      <view class="hero-text mt8">{{spot.address}}</view>
+    </view>
+
+    <!-- 实时客流：来自摄像头 / 定位基站上报，经后端统计后下发 -->
+    <view class="card">
+      <view class="row-between">
+        <view class="strong">实时客流</view>
+        <text class="badge {{crowdCls}}">{{crowdText}}</text>
+      </view>
+      <view class="metrics">
+        <view class="metric"><view class="v">{{currentCount}}</view><view class="l">当前在园</view></view>
+        <view class="metric"><view class="v">{{capacityRate}}%</view><view class="l">承载率</view></view>
+        <view class="metric"><view class="v">{{spot.maxCapacity}}</view><view class="l">最大承载</view></view>
+      </view>
+      <view class="rate-bar"><view class="rate-in {{rateCls}}" style="width:{{capacityRate}}%"></view></view>
+      <view class="small muted mt12">{{crowdTip}}</view>
+      <view class="tiny muted mt8">数据来源：景区摄像头与定位基站上报，弱网时设备本地缓存、恢复后补传。</view>
+    </view>
+
+    <!-- 地图与导航 -->
+    <view class="card">
+      <view class="row-between">
+        <view class="strong">位置与导航</view>
+        <text class="badge {{weak ? 'badge-warn' : 'badge-ok'}}">{{weak ? '弱网 · 用离线资料' : '在线导航'}}</text>
+      </view>
+      <map wx:if="{{markers.length}}" class="mt12" style="width:100%;height:320rpx;border-radius:16rpx"
+        latitude="{{markers[0].latitude}}" longitude="{{markers[0].longitude}}"
+        scale="13" markers="{{markers}}" show-location="true"></map>
+      <view class="tiny muted mt12">离线资料缓存于 {{cacheTip}}</view>
+      <view class="row mt12">
+        <button class="btn btn-sm btn-primary grow" style="margin-right:16rpx" bindtap="navigate">地图导航</button>
+        <button class="btn btn-sm grow" bindtap="cacheSpot">缓存离线资料</button>
+      </view>
+    </view>
+
+    <!-- 拥挤热力：后端按分区统计 -->
+    <view class="card" wx:if="{{heat.length}}">
+      <view class="strong">分区客流热力</view>
+      <view class="mt12" wx:for="{{heat}}" wx:key="zoneName">
+        <view class="row-between small">
+          <text>{{item.zoneName}}</text>
+          <text class="muted">{{item.peopleCount}} 人</text>
+        </view>
+        <view class="rate-bar"><view class="rate-in {{item.cls}}" style="width:{{item.score}}%"></view></view>
+      </view>
+      <view class="tiny muted mt8">拥挤分区建议后置游览，或改约次日错峰入园。</view>
+    </view>
+
+    <!-- 景点 -->
+    <view class="section-title mt24">
+      <text>景区内景点</text>
+      <text class="more">{{attractions.length}} 个</text>
+    </view>
+    <view class="card" wx:for="{{attractions}}" wx:key="id">
+      <view class="row-between">
+        <view class="strong grow">{{item.attrName}}</view>
+        <view class="price">{{item.priceText}}</view>
+      </view>
+      <view class="tiny muted mt8">{{item.typeText}} · 建议 {{item.stayText}}</view>
+      <view class="tiny muted mt8" wx:if="{{item.intro}}">{{item.intro}}</view>
+      <view class="tiny muted mt8" wx:if="{{item.bestTimeDesc}}">最佳时段：{{item.bestTimeDesc}}</view>
+      <view class="badge badge-gold mt8" wx:if="{{highlightId === item.id}}">本次导航目标景点</view>
+    </view>
+
+    <!-- 周边服务 -->
+    <view class="section-title">
+      <text>周边餐饮 · 民宿 · 服务</text>
+      <text class="more">{{around.length}} 项</text>
+    </view>
+    <view class="card" wx:for="{{around}}" wx:key="id" data-id="{{item.id}}" bindtap="goProduct">
+      <view class="row-between">
+        <view class="strong grow">{{item.productName}}</view>
+        <view class="price">{{item.priceText}}</view>
+      </view>
+      <view class="tiny muted mt8">{{item.shopName}} · {{item.typeText}} · 已售 {{item.soldCount}}</view>
+      <view class="mt8">
+        <text class="badge badge-plain">库存 {{item.stock}}</text>
+        <text class="badge badge-ok" wx:if="{{item.isFarmerDirect === 1}}">农户直供</text>
+      </view>
+    </view>
+    <view class="card" wx:if="{{!around.length}}">
+      <view class="small muted">该景区暂无入驻商户服务，可在「助农」专区查看乡村体验。</view>
+    </view>
+
+    <!-- 公告 -->
+    <view class="section-title">
+      <text>景区公告</text>
+      <text class="more">{{notices.length}} 条</text>
+    </view>
+    <view class="card" wx:for="{{notices}}" wx:key="id" data-id="{{item.id}}" bindtap="goNotice">
+      <view class="row-between">
+        <view class="strong grow">{{item.title}}</view>
+        <text class="badge badge-plain">{{item.categoryText}}</text>
+      </view>
+      <view class="small muted mt8">{{item.summary}}</view>
+      <view class="tiny muted mt8">{{item.published}}</view>
+    </view>
+
+    <view class="row mt24">
+      <button class="btn grow {{favorited ? '' : 'btn-primary'}}" style="margin-right:16rpx" bindtap="toggleFavorite">
+        {{favorited ? '取消收藏' : '收藏景区'}}
+      </button>
+      <button class="btn btn-primary grow" bindtap="goRoute">按此景区规划路线</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,60 @@
+server:
+  port: 18080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: guilin-smart-tourism
+  profiles:
+    # dev = 本地 MySQL；h2 = 免安装内存库，用于快速跑通
+    active: dev
+  jackson:
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  web:
+    resources:
+      # 仅从 classpath 提供静态资源；Vue 管理端构建产物由 WebMvcConfig 单独映射 /admin/**
+      static-locations: classpath:/META-INF/resources/,classpath:/resources/,classpath:/static/,classpath:/public/
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 鉴权配置：GLT_JWT_SECRET 必须由环境变量注入，仓库中不提供默认密钥
+glt:
+  security:
+    jwt-secret: "${GLT_JWT_SECRET}"
+    jwt-expire-seconds: 28800
+  # 管理端构建产物目录（相对于启动后端时的工作目录）
+  admin-dir: "${GLT_ADMIN_DIR:../admin}"
+  # 可选：高德 Web 服务；未提供 key 时自动使用平台内置坐标与直线距离估算
+  amap:
+    key: "${GLT_AMAP_KEY:}"
+    base-url: "${GLT_AMAP_BASE_URL:https://restapi.amap.com}"
+  # 业务智能体：默认 local（本地模板，离线可用）。
+  # 要接远程大模型时设置环境变量后重启即可，例如：
+  #   $env:GLT_AGENT_LLM_PROVIDER="deepseek"; $env:GLT_AGENT_API_KEY="<your-api-key>"
+  #   $env:GLT_AGENT_LLM_BASE_URL="https://api.deepseek.com/v1"; $env:GLT_AGENT_LLM_MODEL="deepseek-chat"
+  agent:
+    llm:
+      provider: "${GLT_AGENT_LLM_PROVIDER:local}"
+      base-url: "${GLT_AGENT_LLM_BASE_URL:}"
+      model: "${GLT_AGENT_LLM_MODEL:}"
+      api-key: "${GLT_AGENT_API_KEY:}"
+      timeout-seconds: 25
+      temperature: 0.3
+
+logging:
+  level:
+    root: info
+    com.guilin.tourism: info

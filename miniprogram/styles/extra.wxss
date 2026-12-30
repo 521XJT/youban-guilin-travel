@@ -1,0 +1,227 @@
+/* 桂林智慧旅游 · 小程序扩展样式（人群标签 / 轮播 / 弹窗 / 卡片列表 / 老年模式） */
+
+.import-mark { display: none; }
+
+/* ---------- 首页轮播 ---------- */
+.swiper-box { border-radius: 22rpx; overflow: hidden; margin-bottom: 20rpx; height: 300rpx; }
+.swiper-item {
+  height: 300rpx;
+  padding: 30rpx 28rpx;
+  box-sizing: border-box;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.s1 { background: linear-gradient(140deg, #0d7f74, #2b7ea8); }
+.s2 { background: linear-gradient(140deg, #2fa88f, #0d7f74); }
+.s3 { background: linear-gradient(140deg, #e0b467, #c98b28); }
+.s4 { background: linear-gradient(140deg, #4f9dc7, #1d5f81); }
+.s5 { background: linear-gradient(140deg, #7fb6a8, #3d7a6e); }
+.swiper-tag {
+  align-self: flex-start;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: 20rpx;
+  margin-bottom: 10rpx;
+}
+.swiper-title { font-size: 34rpx; font-weight: 600; }
+.swiper-sub { font-size: 22rpx; opacity: 0.9; margin-top: 6rpx; }
+
+/* ---------- 人群标签 ---------- */
+.persona-bar { display: flex; flex-wrap: wrap; }
+.persona-chip {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 22rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #ccdbd8;
+  background: #ffffff;
+  font-size: 25rpx;
+  margin: 0 14rpx 14rpx 0;
+  color: #3a5a63;
+}
+.persona-chip.on {
+  background: linear-gradient(120deg, #0d7f74, #2b7ea8);
+  border-color: #0d7f74;
+  color: #ffffff;
+  font-weight: 600;
+}
+.persona-emoji { margin-right: 8rpx; font-size: 26rpx; }
+
+/* ---------- 公告弹窗 ---------- */
+.mask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(9, 32, 38, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+.popup {
+  width: 600rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx 30rpx 24rpx;
+  box-sizing: border-box;
+}
+.popup-title { font-size: 32rpx; font-weight: 600; }
+.popup-body {
+  font-size: 26rpx;
+  color: #3a5a63;
+  margin-top: 14rpx;
+  max-height: 420rpx;
+  overflow: hidden;
+}
+.popup-foot { margin-top: 26rpx; display: flex; }
+.popup-foot .btn { flex: 1; }
+.popup-foot .btn + .btn { margin-left: 16rpx; }
+
+/* ---------- 通用列表卡片 ---------- */
+.spot-card { display: flex; }
+.spot-thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  position: relative;
+  background: linear-gradient(140deg, #2fa88f, #0d7f74);
+  color: #ffffff;
+  font-size: 22rpx;
+  padding: 10rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+}
+.spot-thumb.c2 { background: linear-gradient(140deg, #4f9dc7, #2b7ea8); }
+.spot-thumb.c3 { background: linear-gradient(140deg, #e0b467, #c98b28); }
+.spot-thumb.c4 { background: linear-gradient(140deg, #7fb6a8, #4d8f83); }
+
+.prod-grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.prod-card {
+  width: 330rpx;
+  background: #ffffff;
+  border-radius: 18rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(18, 48, 58, 0.05);
+}
+.prod-img {
+  height: 180rpx;
+  background: linear-gradient(140deg, #e0b467, #c98b28);
+  position: relative;
+}
+.prod-img.c2 { background: linear-gradient(140deg, #2fa88f, #0d7f74); }
+.prod-img.c3 { background: linear-gradient(140deg, #4f9dc7, #2b7ea8); }
+.prod-body { padding: 16rpx; }
+.prod-name { font-size: 26rpx; font-weight: 600; height: 72rpx; overflow: hidden; }
+.prod-price { color: #b8562f; font-weight: 600; font-size: 30rpx; }
+.prod-origin { font-size: 21rpx; color: #7b949b; }
+
+/* ---------- 搜索与筛选 ---------- */
+.search-row { display: flex; align-items: center; background: #ffffff; border-radius: 999rpx; padding: 12rpx 24rpx; }
+.search-input { flex: 1; font-size: 26rpx; }
+.filter-row { white-space: nowrap; margin-top: 16rpx; }
+.filter-chip {
+  display: inline-block;
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  border: 1rpx solid #e2ecea;
+  font-size: 23rpx;
+  color: #3a5a63;
+  margin-right: 14rpx;
+}
+.filter-chip.on { background: #e3f3f0; border-color: #0d7f74; color: #0a6157; font-weight: 600; }
+
+/* ---------- 顶部条 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(120deg, #0d7f74, #2b7ea8);
+  color: #ffffff;
+}
+.topbar .tb-title { font-size: 28rpx; font-weight: 600; }
+.topbar .tb-sub { font-size: 21rpx; opacity: 0.9; }
+.topbar .tb-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 22rpx;
+}
+
+/* ---------- 拥挤度进度条 ---------- */
+.rate-bar { height: 14rpx; border-radius: 999rpx; background: #eef3f2; overflow: hidden; margin-top: 12rpx; }
+.rate-in { height: 100%; border-radius: 999rpx; background: #0d7f74; }
+.rate-in.warn { background: #dfa034; }
+.rate-in.bad { background: #c1503c; }
+
+/* ---------- 我的页功能格 ---------- */
+.me-grid { display: flex; background: #ffffff; border-radius: 20rpx; padding: 26rpx 0; margin-bottom: 20rpx; }
+.me-grid-item { flex: 1; text-align: center; font-size: 22rpx; color: #3a5a63; }
+.me-grid-num { font-size: 32rpx; font-weight: 600; color: #0d7f74; }
+.me-links { background: #ffffff; border-radius: 20rpx; overflow: hidden; }
+.me-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 26rpx;
+  border-bottom: 1rpx solid #f1f6f5;
+  font-size: 28rpx;
+}
+.me-link:last-child { border-bottom: none; }
+.me-link .arrow { color: #a9bdbb; font-size: 24rpx; }
+
+/* ---------- 老年模式：整体放大字号 ---------- */
+.page.old { font-size: 34rpx; }
+.page.old .small { font-size: 30rpx; }
+.page.old .tiny { font-size: 28rpx; }
+.page.old .strong { font-size: 34rpx; }
+.page.old .card { padding: 30rpx; }
+.page.old .chip,
+.page.old .filter-chip,
+.page.old .persona-chip { font-size: 32rpx; padding: 16rpx 28rpx; }
+.page.old .btn { font-size: 32rpx; padding: 20rpx 34rpx; }
+.page.old .section-title { font-size: 36rpx; }
+.page.old .thumb-text .t { font-size: 32rpx; }
+.page.old .thumb-text .d { font-size: 28rpx; }
+.page.old .metric .v { font-size: 34rpx; }
+.page.old .metric .l { font-size: 26rpx; }
+.page.old .prod-name { font-size: 32rpx; height: 88rpx; }
+/* ---------- 算法解释卡片（算法为你做了什么） ---------- */
+.insight-card {
+  background: #ffffff;
+  border-radius: 18rpx;
+  padding: 20rpx 22rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 10rpx rgba(18, 48, 58, 0.05);
+  border-left: 6rpx solid #0d7f74;
+}
+.insight-card:has(.insight-icon.warn) { border-left-color: #dfa034; }
+.insight-head { display: flex; align-items: center; }
+.insight-icon {
+  width: 34rpx; height: 34rpx; border-radius: 50%;
+  text-align: center; line-height: 34rpx;
+  font-size: 22rpx; margin-right: 12rpx; flex-shrink: 0;
+  background: #e6f6ee; color: #1d7a4e;
+}
+.insight-icon.warn { background: #fdf1de; color: #a2651a; }
+.insight-icon.info { background: #e6f1f7; color: #1d5f81; }
+.insight-title { font-size: 27rpx; font-weight: 600; color: #12303a; }
+.insight-metric {
+  margin-left: auto; font-size: 23rpx; color: #0a6157;
+  background: #e3f3f0; padding: 2rpx 14rpx; border-radius: 999rpx;
+}
+.insight-detail { font-size: 23rpx; color: #5b747c; line-height: 1.7; margin-top: 8rpx; }
+.tech-toggle { color: #2b7ea8; }
+
+.page.old .insight-title { font-size: 32rpx; }
+.page.old .insight-detail { font-size: 28rpx; }
+.page.old .insight-metric { font-size: 27rpx; }

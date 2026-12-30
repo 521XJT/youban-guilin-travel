@@ -1,0 +1,48 @@
+<view class="page {{oldMode ? 'old' : ''}}">
+
+  <view class="loading" wx:if="{{loading}}">正在加载乡村点位…</view>
+  <view class="card" wx:if="{{error}}">
+    <view class="strong">未取到点位</view>
+    <view class="small muted mt8">{{error}}</view>
+  </view>
+
+  <block wx:if="{{!loading && resource}}">
+    <view class="hero hero-farmer">
+      <view class="hero-title">{{resource.resourceName}}</view>
+      <view class="hero-text">{{resource.regionText}} · {{resource.typeText}}</view>
+      <view class="hero-text mt8">对接 {{resource.farmerCount}} 户农户 · 起步价 {{resource.priceText}}</view>
+    </view>
+
+    <view class="card">
+      <view class="strong">点位介绍</view>
+      <view class="small muted mt8">{{resource.intro || '暂无详细介绍，可到现场咨询农户向导。'}}</view>
+      <view class="kv mt12"><text class="k">最佳季节</text><text>{{resource.bestSeason || '四季皆宜'}}</text></view>
+      <view class="kv"><text class="k">所属县</text><text>{{resource.county}}</text></view>
+      <view class="kv"><text class="k">乡镇 / 村</text><text>{{resource.town}} {{resource.village}}</text></view>
+      <view class="kv"><text class="k">对接农户</text><text>{{resource.farmerCount}} 户</text></view>
+    </view>
+
+    <view class="section-title mt24">
+      <text>同区县农户好物</text>
+      <text class="more">{{products.length}} 件</text>
+    </view>
+    <view class="prod-grid">
+      <view class="prod-card" wx:for="{{products}}" wx:key="id"
+        data-id="{{item.id}}" bindtap="goProduct">
+        <view class="prod-img"><view class="thumb-tip">{{item.ownerName}}</view></view>
+        <view class="prod-body">
+          <view class="prod-name">{{item.productName}}</view>
+          <view class="prod-price mt8">{{item.priceText}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="card" wx:if="{{!products.length}}">
+      <view class="small muted">该区县暂未上架农户商品，可先浏览其它乡村点位。</view>
+    </view>
+
+    <view class="row mt24">
+      <button class="btn grow" style="margin-right:16rpx" bindtap="goRural">返回助农专区</button>
+      <button class="btn btn-primary grow" bindtap="goRoute">规划乡村旅游路线</button>
+    </view>
+  </block>
+</view>
